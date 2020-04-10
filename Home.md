@@ -38,10 +38,12 @@ The first step is to create an AWS user by logging in to an AWS Account and navi
 ![Create AWS User]()
 
 ### Install AWS CLI
-Next the AWS CLI version 2 for Windows was installed from the [MSI installer](https://awscli.amazonaws.com/AWSCLIV2.msi).
+Next the AWS CLI version 2 for Windows was installed from the [MSI installer](https://awscli.amazonaws.com/AWSCLIV2.msi).  
 ![Install AWS CLI]()
 
 ### Configure AWS CLI
+Enter the command prompt, enter "aws configure" and fill in the prompts with the info in the credentials.csv to complete the configuration.  
+![Configure AWS CLI]()
 
 ### Create the AWS serverless backend
 
