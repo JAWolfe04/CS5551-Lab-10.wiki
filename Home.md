@@ -28,12 +28,15 @@
 
 # Objectives
 * Create AWS User
-* Install aws cli
-* Configure aws cli
+* Install AWS CLI
+* Configure AWS CLI
 * Create the AWS serverless backend
 
 # Steps
 ### Create AWS User
+The first step is to create an AWS user by logging in to an AWS Account and navigating to IAM. Then press the Add User button, then follow the prompts to finish creating the user. Giving the account "Programmatic access - with an access key" makes using the user much easier. In addition, limiting the permissions is probably a good idea but for this lab since it is temporary the permission is set to "AdministratorAccess".  
+![Create AWS User]()
+
 ### Install aws cli
 ### Configure aws cli
 ### Create the AWS serverless backend
