@@ -34,11 +34,15 @@
 
 # Steps
 ### Create AWS User
-The first step is to create an AWS user by logging in to an AWS Account and navigating to IAM. Then press the Add User button, then follow the prompts to finish creating the user. Giving the account "Programmatic access - with an access key" makes using the user much easier. In addition, limiting the permissions is probably a good idea but for this lab since it is temporary the permission is set to "AdministratorAccess".  
+The first step is to create an AWS user by logging in to an AWS Account and navigating to IAM. Then press the Add User button, then follow the prompts to finish creating the user. Giving the account "Programmatic access - with an access key" makes using the user much easier. In addition, limiting the permissions is probably a good idea but for this lab since it is temporary the permission is set to "AdministratorAccess". After creating the user, a credentials.csv file can be downloaded to use the user.  
 ![Create AWS User]()
 
-### Install aws cli
-### Configure aws cli
+### Install AWS CLI
+Next the AWS CLI version 2 for Windows was installed from the [MSI installer](https://awscli.amazonaws.com/AWSCLIV2.msi).
+![Install AWS CLI]()
+
+### Configure AWS CLI
+
 ### Create the AWS serverless backend
 
 # Youtube Video
