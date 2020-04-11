@@ -30,7 +30,6 @@
 * Create AWS User
 * Install AWS CLI
 * Configure AWS CLI
-* Create the AWS serverless backend
 
 # Steps
 ## Create AWS User
@@ -44,110 +43,6 @@ Next the AWS CLI version 2 for Windows was installed from the [MSI installer](ht
 ## Configure AWS CLI
 Enter the command prompt, enter "aws configure" and fill in the prompts with the info in the credentials.csv to complete the configuration.  
 ![Configure AWS CLI]()
-
-## Create the AWS serverless backend
-### Create the Execution Role
-Create an AWS role to execute lambda functions by navigating to the [roles page](https://console.aws.amazon.com/iam/home#/roles), clicking on Create role and entering the prompts to create a role like the following:  
-![Execution Role Review]()
-
-### Create Buckets and Upload a Sample Object
-Create S3 buckets by navigating to the [S3 console](https://console.aws.amazon.com/s3), creating one bucket called cs5551lab10 and another named cs5551lab10-resized then uploading a HappyFace.jpg to cs5551lab10 as a sample object.  
-![Created bucket with object]()
-
-### Create the Function
-Create a nodejs project called "lambda-s3" with the sharp dependency in webstorm then edit the index.js to have the following code:  
-```javascript
-// dependencies
-const AWS = require('aws-sdk');
-const util = require('util');
-const sharp = require('sharp');
-
-// get reference to S3 client
-const s3 = new AWS.S3();
-
-exports.handler = async (event, context, callback) => {
-
-    // Read options from the event parameter.
-    console.log("Reading options from event:\n", util.inspect(event, {depth: 5}));
-    const srcBucket = event.Records[0].s3.bucket.name;
-    // Object key may have spaces or unicode non-ASCII characters.
-    const srcKey    = decodeURIComponent(event.Records[0].s3.object.key.replace(/\+/g, " "));
-    const dstBucket = srcBucket + "-resized";
-    const dstKey    = "resized-" + srcKey;
-
-    // Infer the image type from the file suffix.
-    const typeMatch = srcKey.match(/\.([^.]*)$/);
-    if (!typeMatch) {
-        console.log("Could not determine the image type.");
-        return;
-    }
-
-    // Check that the image type is supported  
-    const imageType = typeMatch[1].toLowerCase();
-    if (imageType != "jpg" && imageType != "png") {
-        console.log(`Unsupported image type: ${imageType}`);
-        return;
-    }
-
-    // Download the image from the S3 source bucket. 
-
-    try {
-        const params = {
-            Bucket: srcBucket,
-            Key: srcKey
-        };
-        var origimage = await s3.getObject(params).promise();
-
-    } catch (error) {
-        console.log(error);
-        return;
-    }  
-
-    // set thumbnail width. Resize will set the height automatically to maintain aspect ratio.
-    const width  = 200;
-
-    // Use the Sharp module to resize the image and save in a buffer.
-    try { 
-        var buffer = await sharp(origimage.Body).resize(width).toBuffer();
-            
-    } catch (error) {
-        console.log(error);
-        return;
-    } 
-
-    // Upload the thumbnail image to the destination bucket
-    try {
-        const destparams = {
-            Bucket: dstBucket,
-            Key: dstKey,
-            Body: buffer,
-            ContentType: "image"
-        };
-
-        const putResult = await s3.putObject(destparams).promise(); 
-        
-    } catch (error) {
-        console.log(error);
-        return;
-    } 
-        
-    console.log('Successfully resized ' + srcBucket + '/' + srcKey +
-        ' and uploaded to ' + dstBucket + '/' + dstKey); 
-};
-```
-Then zip the lambda-s3 contents into a folder called function and run the following in the command prompt replacing the numbers 123456789012 with your aws account ID:
-```
-aws lambda create-function --function-name CreateThumbnail \
---zip-file fileb://function.zip --handler index.handler --runtime nodejs12.x \
---timeout 10 --memory-size 1024 \
---role arn:aws:iam::123456789012:role/lambda-s3-role
-```
-
-### Test the Lambda Function
-
-### Configure Amazon S3 to Publish Events
-
-### Test the Setup
 
 # Youtube Video
 [![Video Demonstration](https://img.youtube.com/vi/6_S0BTYhSgM/0.jpg)](https://www.youtube.com/watch?v=6_S0BTYhSgM)
